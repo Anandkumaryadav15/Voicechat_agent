@@ -7,7 +7,7 @@ from app.core.logger import logger
 class RAGService:
     def __init__(self):
         self.api_key = settings.pinecone_api_key
-        self.environment = settings.pinecone_environment
+        self.environment = settings.pinecone_env
         self.index_name = "voicebot-knowledge"
         
         self.vectorstore = None

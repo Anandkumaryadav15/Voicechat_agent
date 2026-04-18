@@ -1,4 +1,4 @@
-from langchain_openai import ChatOpenAI
+from langchain_groq import ChatGroq
 from langgraph.prebuilt import create_react_agent
 from langchain.tools import tool
 
@@ -22,10 +22,11 @@ tools = [search_knowledge_base]
 
 class VoiceAgent:
     def __init__(self):
-        self.llm = ChatOpenAI(
-            model="gpt-4o-mini",
+        # We replace ChatOpenAI with Groq for extreme low latency
+        self.llm = ChatGroq(
+            model="llama-3.1-70b-versatile",
             temperature=0.3,
-            openai_api_key=settings.openai_api_key
+            api_key=settings.groq_api_key
         )
         try:
             # create_react_agent returns a compiled graph

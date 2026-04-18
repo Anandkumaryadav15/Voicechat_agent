@@ -18,7 +18,7 @@ col1, col2 = st.columns(2)
 
 with col1:
     st.markdown(f"- **Twilio Core (SID):** {check_env('TWILIO_ACCOUNT_SID')}")
-    st.markdown(f"- **OpenAI (LLM):** {check_env('OPENAI_API_KEY')}")
+    st.markdown(f"- **Groq Engine (LLM):** {check_env('GROQ_API_KEY')}")
     st.markdown(f"- **Pinecone (VDB):** {check_env('PINECONE_API_KEY')}")
 
 with col2:

@@ -13,8 +13,11 @@ class Settings(BaseSettings):
     twilio_auth_token: Optional[str] = None
     twilio_phone_number: Optional[str] = None
 
-    # OpenAI
+    # OpenAI (Kept for embeddings)
     openai_api_key: Optional[str] = None
+    
+    # Groq (Core Chat Engine)
+    groq_api_key: Optional[str] = None
 
     # Deepgram
     deepgram_api_key: Optional[str] = None
@@ -27,7 +30,7 @@ class Settings(BaseSettings):
 
     # Vector DB (Pinecone)
     pinecone_api_key: Optional[str] = None
-    pinecone_environment: Optional[str] = None
+    pinecone_env: Optional[str] = None
     
     # Observability
     log_level: str = "INFO"
