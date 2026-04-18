@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voicebot-api
+  labels:
+    app: voicebot
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: voicebot
+  template:
+    metadata:
+      labels:
+        app: voicebot
+    spec:
+      containers:
+      - name: voicebot
+        image: your-docker-registry/voicebot:latest
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: voicebot-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: voicebot-service
+spec:
+  selector:
+    app: voicebot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer
